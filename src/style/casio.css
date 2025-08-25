@@ -1,0 +1,772 @@
+@font-face {
+    font-family: 'Digits';
+    src: url('../fonts/Lcd.ttf') format('truetype');
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.calculator {
+    --bg-size: 200% 130%;
+    width: 8cm;
+    height: 16cm;
+    background-image: url('../img/CasioFX.png'); /* Sett stien til bildet ditt */
+    background-size: var(--bg-size, cover); /* Justerbar strekking, standard cover */
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 2px solid white;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5cm;
+    box-sizing: border-box;
+}
+
+.screen {
+    width: 89%;
+    height: 18%;
+    border-radius: 5%;
+    background-color: #2E7B6E;
+    margin: 25% 0% -18% 6%;
+    text-align: center;
+    line-height: 3.2cm;
+    font-family: 'Digits', monospace;
+    font-size: 50px;
+}
+
+.button-row {
+    display: flex;
+    margin-bottom: 0.2cm;
+}
+
+#shift-btn {
+    margin: 35% 2% 0% 6.5%;
+    width: 0.6cm;
+    height: .6cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+}
+#shift-btn:hover {
+    background-color: #444;
+}
+
+#alpha-btn {
+    margin: 35% 2% 0% 3.7%;
+    width: 0.6cm;
+    height: .6cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+}
+#alpha-btn:hover {
+    background-color: #444;
+}
+
+#up-btn {
+    margin: 34% 2% 0% 12%;
+    width: 1.1cm;
+    height: 0.6cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+}
+#up-btn:hover {
+    background-color: #444;
+}
+
+#menu-btn {
+    margin: 35% 2% 0% 11.5%;
+    width: 0.6cm;
+    height: .6cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+}
+#menu-btn:hover {
+    background-color: #444;
+}
+
+#left-btn {
+    margin: -10% 2% 0% -9.5%;
+    width: .6cm;
+    height: 1.1cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#left-btn:hover {
+    background-color: #444;
+}
+
+#right-btn {
+    margin: -10% 0% 0% -7%;
+    width: .6cm;
+    height: 1.1cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#right-btn:hover {
+    background-color: #444;
+}
+
+#optn-btn {
+    margin: -17% 0% 0% 5%;
+    border-radius: 20%;
+    width: 0.8cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-size: 10px;
+    font-family: 'Courier New', Courier, monospace;
+}
+#optn-btn:hover {
+    background-color: #444;
+}
+
+#x3-btn {
+    margin: -17% 0% 0% 5%;
+    border-radius: 20%;
+    width: 0.8cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#x3-btn:hover {
+    background-color: #444;
+}
+
+#down-btn {
+    margin: -22% 0% 0% 3%;
+    width: 2.9cm;
+    height: .6cm;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#down-btn:hover {
+    background-color: #444;
+}
+
+#abs-btn {
+    margin: -17% 1% 0% 0;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#abs-btn:hover {
+    background-color: #444;
+}
+
+#log-btn {
+    margin: -17% 2% 0% 1%;
+    border-radius: 20%;
+    width: 01cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#log-btn:hover {
+    background-color: #444;
+}
+
+#frac-btn {
+    margin: -28% 0% 0% 4%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#frac-btn:hover {
+    background-color: #444;
+}
+
+#sqrt-btn {
+    margin: -28% 0% 0% 2%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#sqrt-btn:hover {
+    background-color: #444;
+}
+
+#x2-btn {
+    margin: -28% 0% 0% 2.5%;
+    border-radius: 20%;
+    width: 0.8cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#x2-btn:hover {
+    background-color: #444;
+}
+
+#xpow-btn {
+    margin: -28% 0% 0% 4%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#xpow-btn:hover {
+    background-color: #444;
+}
+
+#log-btn2 {
+    margin: -28% 0% 0% 2%;
+    border-radius: 20%;
+    width: 0.8cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#log-btn2:hover {
+    background-color: #444;
+}
+
+#ln-btn {
+    margin: -28% 0% 0% 4%;
+    border-radius: 20%;
+    width: 0.8cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#ln-btn:hover {
+    background-color: #444;
+}
+
+#neg-btn {
+    margin: -17.5% 0% 0% 3%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#neg-btn:hover {
+    background-color: #444;
+}
+
+#empty-btn {
+    margin: -17.5% -8% 0% 4.5%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#empty-btn:hover {
+    background-color: #444;
+}
+
+#xinv-btn {
+    margin: -17.5% 0% 0% 9.7%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#xinv-btn:hover {
+    background-color: #444;
+}
+
+#sin-btn {
+    margin: -17.5% 0% 0% 3%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#sin-btn:hover {
+    background-color: #444;
+}
+
+#cos-btn {
+    margin: -17.5% 1% 0% 3%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#cos-btn:hover {
+    background-color: #444;
+}
+
+#tan-btn {
+    margin: -17.5% 1% 0% 2%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#tan-btn:hover {
+    background-color: #444;
+}
+
+#sto-btn {
+    margin: -7% 0% 0% 5%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#sto-btn:hover {
+    background-color: #444;
+}
+
+#eng-btn {
+    margin: -7% 0% 0% 2%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#eng-btn:hover {
+    background-color: #444;
+}
+
+#paren-open-btn {
+    margin: -7% 0% 0% 2%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#paren-open-btn:hover {
+    background-color: #444;
+}
+
+#paren-close-btn {
+    margin: -7% 0% 0% 2%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#paren-close-btn:hover {
+    background-color: #444;
+}
+
+#sd-btn {
+    margin: -7% 3% 0% 2%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 8px;
+}
+#sd-btn:hover {
+    background-color: #444;
+}
+
+#mplus-btn {
+    margin: -7% 1% 0% 0%;
+    border-radius: 20%;
+    width: 1cm;
+    height: 0.5cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#mplus-btn:hover {
+    background-color: #444;
+}
+
+#seven-btn {
+    margin: 4% 3% 0% 4%;
+    border-radius: 15%;
+    width: 1.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#seven-btn:hover {
+    background-color: #444;
+}
+
+#eight-btn {
+    margin: 4% 3% 0% 0%;
+    border-radius: 15%;
+    width: 1.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#eight-btn:hover {
+    background-color: #444;
+}
+
+#nine-btn {
+    margin: 4% 3% 0% 0%;
+    border-radius: 15%;
+    width: 1.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#nine-btn:hover {
+    background-color: #444;
+}
+
+#del-btn {
+    margin: 4% 3% 0% 0%;
+    border-radius: 15%;
+    width: 1.5cm;
+    height: 0.8cm;
+    background-color: yellow;
+    color: black;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#del-btn:hover {
+    background-color: #444;
+}
+
+#ac-btn {
+    margin: 4% 2% 0% 0%;
+    border-radius: 15%;
+    width: 1.5cm;
+    height: 0.8cm;
+    background-color: yellow;
+    color: black;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#ac-btn:hover {
+    background-color: #444;
+}
+
+#four-btn {
+    margin: 2% 2% 0% 5%;
+    border-radius: 15%;
+    width: 2.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#four-btn:hover {
+    background-color: #444;
+}
+
+#five-btn {
+    margin: 2% 2% 0% 2%;
+    border-radius: 15%;
+    width: 2.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#five-btn:hover {
+    background-color: #444;
+}
+
+#six-btn {
+    margin: 2% 1% 0% 3%;
+    border-radius: 15%;
+    width: 2.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#six-btn:hover {
+    background-color: #444;
+}
+
+#mult-btn {
+    margin: 2% 3% 0% 3%;
+    border-radius: 15%;
+    width: 2.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#mult-btn:hover {
+    background-color: #444;
+}
+
+#div-btn {
+    margin: 2% 3% 0% 1%;
+    border-radius: 15%;
+    width: 2.5cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#div-btn:hover {
+    background-color: #444;
+}
+
+#one-btn {
+    margin: 2% 2% 0% 5%;
+    border-radius: 15%;
+    width: 1.8cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#one-btn:hover {
+    background-color: #444;
+}
+
+#two-btn {
+    margin: 2% 2% 0% 1%;
+    border-radius: 15%;
+    width: 1.8cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#two-btn:hover {
+    background-color: #444;
+}
+
+#three-btn {
+    margin: 2% 2% 0% 1%;
+    border-radius: 15%;
+    width: 1.8cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#three-btn:hover {
+    background-color: #444;
+}
+
+#plus-btn {
+    margin: 2% 2% 0% 1%;
+    border-radius: 15%;
+    width: 1.8cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#plus-btn:hover {
+    background-color: #444;
+}
+
+#minus-btn {
+    margin: 2% 2% 0% 1%;
+    border-radius: 15%;
+    width: 1.8cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#minus-btn:hover {
+    background-color: #444;
+}
+
+#zero-btn {
+    margin: 2% 9% 0% 7%;
+    border-radius: 15%;
+    width: 2.2cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#zero-btn:hover {
+    background-color: #444;
+}
+
+#dot-btn {
+    margin: 2% 7% 0% -4%;
+    border-radius: 15%;
+    width: 2.2cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#dot-btn:hover {
+    background-color: #444;
+}
+
+#exp-btn {
+    margin: 2% 1% 0% -2%;
+    border-radius: 15%;
+    width: 1cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-size: 10px;
+    font-family: 'Courier New', Courier, monospace;
+}
+#exp-btn:hover {
+    background-color: #444;
+}
+
+#ans-btn {
+    margin: 2% 3% 0% 3%;
+    border-radius: 15%;
+    width: 3cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#ans-btn:hover {
+    background-color: #444;
+}
+
+#equals-btn {
+    margin: 2% 2% 0% -2%;
+    border-radius: 15%;
+    width: 3cm;
+    height: 0.8cm;
+    background-color: #333;
+    color: white;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+#equals-btn:hover {
+    background-color: #444;
+}
+
+.blank {
+    width: 1.5cm;
+    height: 1.5cm;
+}
+
+/* Mobilvennlig justering */
+/* Mobilvennlig justering */
+@media (max-width: 430px) {
+    .calculator {
+        width: 100vw; /* Full skjermbredde på mobil */
+        height: 100vh; /* Full skjermhøyde på mobil */
+        padding: 0.3rem;
+    }
+
+    .screen {
+        height: 15vh;
+        line-height: 15vh;
+        font-size: 1.2rem;
+    }
+
+    .button-row {
+        flex-wrap: wrap;
+    }
+
+    button {
+        width: 15vw;
+        height: 8vh;
+        font-size: 0.8rem;
+        margin-right: 0.2rem;
+    }
+
+    .blank {
+        width: 15vw;
+        height: 8vh;
+    }
+}
